@@ -1,0 +1,3849 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>TestMaster - School Test Management</title>
+
+<style>
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fb;
+    color:#172033;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+}
+
+.login-card{
+    width:100%;
+    max-width:430px;
+    background:white;
+    padding:35px;
+    border-radius:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+
+.login-logo{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:8px;
+}
+
+.login-title{
+    text-align:center;
+    font-size:28px;
+    margin-bottom:5px;
+}
+
+.login-subtitle{
+    text-align:center;
+    color:#6b7280;
+    margin-bottom:25px;
+}
+
+.login-card label{
+    display:block;
+    font-weight:bold;
+    margin-top:12px;
+}
+
+.login-card input{
+    width:100%;
+    padding:13px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    margin-top:7px;
+    outline:none;
+}
+
+.login-card input:focus{
+    border-color:#4f46e5;
+}
+
+.login-button{
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    border:0;
+    border-radius:10px;
+    background:#5b55e8;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.login-button:hover{
+    background:#4338ca;
+}
+
+.login-error{
+    margin-top:15px;
+    padding:10px;
+    border-radius:8px;
+    background:#fee2e2;
+    color:#b91c1c;
+    display:none;
+}
+
+/* =====================================================
+   APP
+===================================================== */
+
+#app{
+    display:none;
+}
+
+header{
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    color:white;
+    min-height:68px;
+    padding:15px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:bold;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.user-info{
+    background:rgba(255,255,255,.15);
+    padding:8px 12px;
+    border-radius:10px;
+}
+
+.logout{
+    background:white;
+    color:#4f46e5;
+    border:0;
+    padding:9px 14px;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+
+.layout{
+    display:flex;
+    min-height:calc(100vh - 68px);
+}
+
+.sidebar{
+    width:245px;
+    background:white;
+    padding:20px 14px;
+    box-shadow:2px 0 10px rgba(0,0,0,.07);
+}
+
+.sidebar button{
+    width:100%;
+    border:0;
+    background:none;
+    padding:13px;
+    margin-bottom:5px;
+    text-align:left;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.sidebar button:hover,
+.sidebar button.active{
+    background:#5b55e8;
+    color:white;
+}
+
+main{
+    flex:1;
+    padding:25px;
+    max-width:1400px;
+    margin:auto;
+    width:100%;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:white;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:31px;
+    margin-bottom:8px;
+}
+
+/* =====================================================
+   CARDS
+===================================================== */
+
+.cards{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(190px,1fr));
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:18px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.number{
+    color:#5b55e8;
+    font-size:30px;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+/* =====================================================
+   FORMS
+===================================================== */
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:9px;
+    margin:7px 0 14px;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    border-color:#4f46e5;
+}
+
+.primary{
+    background:#5b55e8;
+    color:white;
+    border:0;
+    padding:12px 18px;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+.primary:hover{
+    background:#4338ca;
+}
+
+.secondary{
+    background:#e5e7eb;
+    color:#111827;
+    border:0;
+    padding:12px 18px;
+    border-radius:9px;
+}
+
+.danger{
+    background:#ef4444;
+    color:white;
+    border:0;
+    padding:8px 12px;
+    border-radius:8px;
+}
+
+/* =====================================================
+   QUESTION
+===================================================== */
+
+.question-card{
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-radius:15px;
+    border:1px solid #e5e7eb;
+}
+
+.option{
+    padding:12px;
+    border:1px solid #d1d5db;
+    margin:8px 0;
+    border-radius:9px;
+    cursor:pointer;
+}
+
+.option:hover{
+    background:#eef2ff;
+}
+
+.option.selected{
+    background:#e0e7ff;
+    border-color:#4f46e5;
+}
+
+/* =====================================================
+   BADGES
+===================================================== */
+
+.badge{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    background:#e0e7ff;
+    color:#4338ca;
+    font-size:12px;
+}
+
+.badge-principal{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.badge-teacher{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.badge-student{
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+.timer{
+    position:sticky;
+    top:80px;
+    display:inline-block;
+    background:#111827;
+    color:white;
+    padding:12px 18px;
+    border-radius:10px;
+    font-weight:bold;
+    margin-bottom:15px;
+    z-index:5;
+}
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-container{
+    width:100%;
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,
+td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    text-align:left;
+}
+
+th{
+    background:#f3f4f6;
+}
+
+.clickable-name{
+    color:#4f46e5;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.clickable-name:hover{
+    text-decoration:underline;
+}
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
+.progress-bg{
+    width:100%;
+    height:18px;
+    background:#e5e7eb;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:0;
+    background:#6366f1;
+    transition:.5s;
+}
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.success{
+    background:#dcfce7;
+    color:#166534;
+    padding:12px;
+    border-radius:9px;
+}
+
+.warning{
+    background:#fef3c7;
+    color:#92400e;
+    padding:12px;
+    border-radius:9px;
+}
+
+.empty{
+    text-align:center;
+    padding:30px;
+    color:#6b7280;
+}
+
+/* =====================================================
+   STUDENT PROFILE
+===================================================== */
+
+.profile-header{
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    color:white;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+.profile-avatar{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    background:white;
+    color:#4f46e5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:35px;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+.profile-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.stat-card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.stat-card h3{
+    color:#6b7280;
+    font-size:14px;
+}
+
+.stat-card strong{
+    display:block;
+    color:#4f46e5;
+    font-size:28px;
+    margin-top:8px;
+}
+
+/* =====================================================
+   RESULT
+===================================================== */
+
+.result-good{
+    color:#15803d;
+    font-weight:bold;
+}
+
+.result-average{
+    color:#ca8a04;
+    font-weight:bold;
+}
+
+.result-low{
+    color:#dc2626;
+    font-weight:bold;
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:750px){
+
+    .layout{
+        display:block;
+    }
+
+    .sidebar{
+        width:100%;
+        display:flex;
+        overflow-x:auto;
+        padding:8px;
+    }
+
+    .sidebar button{
+        min-width:135px;
+        text-align:center;
+    }
+
+    main{
+        padding:15px;
+    }
+
+    header{
+        padding:12px;
+    }
+
+    .logo{
+        font-size:18px;
+    }
+
+    .user-info{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:24px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     LOGIN PAGE
+===================================================== -->
+
+<section id="loginPage">
+
+<div class="login-card">
+
+<div class="login-logo">
+📝
+</div>
+
+<h1 class="login-title">
+TestMaster
+</h1>
+
+<p class="login-subtitle">
+School Test & Performance Management
+</p>
+
+<label>
+Username
+</label>
+
+<input
+id="loginUsername"
+type="text"
+placeholder="Enter username"
+autocomplete="username"
+>
+
+<label>
+Password
+</label>
+
+<input
+id="loginPassword"
+type="password"
+placeholder="Enter password"
+autocomplete="current-password"
+>
+
+<button
+class="login-button"
+onclick="login()">
+
+🔐 Login
+
+</button>
+
+<div
+id="loginError"
+class="login-error">
+
+Invalid username or password.
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     MAIN APP
+===================================================== -->
+
+<div id="app">
+
+<header>
+
+<div class="logo">
+📝 TestMaster
+</div>
+
+<div class="header-right">
+
+<div
+id="userInfo"
+class="user-info">
+</div>
+
+<button
+class="logout"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+
+</header>
+
+
+<div class="layout">
+
+
+<!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+<aside class="sidebar">
+
+<button
+class="active"
+onclick="showPage('dashboard',this)">
+
+🏠 Dashboard
+
+</button>
+
+
+<button
+id="createMenu"
+onclick="showPage('create',this)">
+
+➕ Create Test
+
+</button>
+
+
+<button
+onclick="showPage('tests',this)">
+
+📝 Tests
+
+</button>
+
+
+<button
+id="studentsMenu"
+onclick="showPage('students',this)">
+
+👨‍🎓 Students
+
+</button>
+
+
+<button
+id="questionMenu"
+onclick="showPage('questionBank',this)">
+
+🗂️ Question Bank
+
+</button>
+
+
+<button
+onclick="showPage('leaderboard',this)">
+
+🏆 Leaderboard
+
+</button>
+
+
+<button
+onclick="showPage('performance',this)">
+
+📊 Performance
+
+</button>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main>
+
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
+
+<section
+id="dashboard"
+class="page active">
+
+<div class="hero">
+
+<h1 id="welcome">
+Welcome 👋
+</h1>
+
+<p>
+TestMaster school management dashboard.
+</p>
+
+</div>
+
+
+<div class="cards">
+
+
+<div class="card">
+
+<h3>
+📝 Tests
+</h3>
+
+<div
+id="testCount"
+class="number">
+
+0
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+❓ Questions
+</h3>
+
+<div
+id="questionCount"
+class="number">
+
+0
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+🎯 Attempts
+</h3>
+
+<div
+id="attemptCount"
+class="number">
+
+0
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+⭐ Average
+</h3>
+
+<div
+id="averageScore"
+class="number">
+
+0%
+
+</div>
+
+</div>
+
+
+<div
+id="studentCountCard"
+class="card">
+
+<h3>
+👨‍🎓 Students
+</h3>
+
+<div
+id="studentCount"
+class="number">
+
+0
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="card">
+
+<h2>
+Welcome to TestMaster
+</h2>
+
+<br>
+
+<p>
+👑 Principal can monitor all student performance.
+</p>
+
+<br>
+
+<p>
+👨‍🏫 Teachers can create tests and manage questions.
+</p>
+
+<br>
+
+<p>
+👨‍🎓 Students can attempt tests and view their results.
+</p>
+
+<br>
+
+<p>
+📊 Student profiles contain complete test history.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CREATE TEST
+===================================================== -->
+
+<section
+id="create"
+class="page">
+
+<div class="hero">
+
+<h1>
+➕ Create Test
+</h1>
+
+<p>
+Teacher control panel
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+Create New Test
+</h2>
+
+<br>
+
+<label>
+Test Name
+</label>
+
+<input
+id="testName"
+placeholder="Class 9 Science Test"
+>
+
+<label>
+Subject
+</label>
+
+<select id="testSubject">
+
+<option>Science</option>
+<option>Mathematics</option>
+<option>Social Science</option>
+<option>English</option>
+
+</select>
+
+
+<label>
+Time Limit in Minutes
+</label>
+
+<input
+id="testTime"
+type="number"
+value="10"
+min="1"
+>
+
+
+<button
+class="primary"
+onclick="createTest()">
+
+Create Test
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+Add Question
+</h2>
+
+<br>
+
+<label>
+Select Test
+</label>
+
+<select
+id="questionTest">
+</select>
+
+
+<label>
+Question
+</label>
+
+<textarea
+id="questionText"
+rows="3"
+placeholder="Enter question">
+</textarea>
+
+
+<label>
+Option A
+</label>
+
+<input id="optionA">
+
+
+<label>
+Option B
+</label>
+
+<input id="optionB">
+
+
+<label>
+Option C
+</label>
+
+<input id="optionC">
+
+
+<label>
+Option D
+</label>
+
+<input id="optionD">
+
+
+<label>
+Correct Answer
+</label>
+
+<select id="correctAnswer">
+
+<option value="0">
+Option A
+</option>
+
+<option value="1">
+Option B
+</option>
+
+<option value="2">
+Option C
+</option>
+
+<option value="3">
+Option D
+</option>
+
+</select>
+
+
+<button
+class="primary"
+onclick="addQuestion()">
+
+Add Question
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     TESTS
+===================================================== -->
+
+<section
+id="tests"
+class="page">
+
+<div class="hero">
+
+<h1>
+📝 Available Tests
+</h1>
+
+<p>
+Select a test to begin.
+</p>
+
+</div>
+
+<div id="testList"></div>
+
+</section>
+
+
+<!-- =====================================================
+     STUDENTS
+===================================================== -->
+
+<section
+id="students"
+class="page">
+
+<div class="hero">
+
+<h1>
+👨‍🎓 Student Management
+</h1>
+
+<p>
+View complete student information and performance.
+</p>
+
+</div>
+
+
+<div
+id="createStudentCard"
+class="card">
+
+<h2>
+Create Student Account
+</h2>
+
+<br>
+
+<label>
+Student Name
+</label>
+
+<input
+id="newStudentName"
+placeholder="Student Name"
+>
+
+<label>
+Username
+</label>
+
+<input
+id="newStudentUsername"
+placeholder="student03"
+>
+
+<label>
+Password
+</label>
+
+<input
+id="newStudentPassword"
+type="password"
+placeholder="Password"
+>
+
+<button
+class="primary"
+onclick="createStudent()">
+
+Create Student
+
+</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+All Students
+</h2>
+
+<br>
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Student Name
+</th>
+
+<th>
+Username
+</th>
+
+<th>
+Tests Attempted
+</th>
+
+<th>
+Average
+</th>
+
+<th>
+Best Score
+</th>
+
+<th>
+Profile
+</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="studentTableBody">
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     STUDENT PROFILE
+===================================================== -->
+
+<section
+id="studentProfile"
+class="page">
+
+<div id="profileContent">
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     QUESTION BANK
+===================================================== -->
+
+<section
+id="questionBank"
+class="page">
+
+<div class="hero">
+
+<h1>
+🗂️ Question Bank
+</h1>
+
+<p>
+All questions created by teachers.
+</p>
+
+</div>
+
+<div id="questionBankList"></div>
+
+</section>
+
+
+<!-- =====================================================
+     LEADERBOARD
+===================================================== -->
+
+<section
+id="leaderboard"
+class="page">
+
+<div class="hero">
+
+<h1>
+🏆 Leaderboard
+</h1>
+
+<p>
+Top student performances.
+</p>
+
+</div>
+
+<div class="card">
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Rank
+</th>
+
+<th>
+Student
+</th>
+
+<th>
+Test
+</th>
+
+<th>
+Score
+</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="leaderboardBody">
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PERFORMANCE
+===================================================== -->
+
+<section
+id="performance"
+class="page">
+
+<div class="hero">
+
+<h1>
+📊 Performance
+</h1>
+
+<p>
+Track test results.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h3>
+Average Score
+</h3>
+
+<br>
+
+<div class="progress-bg">
+
+<div
+id="performanceBar"
+class="progress-bar">
+</div>
+
+</div>
+
+<br>
+
+<h2 id="performanceText">
+0%
+</h2>
+
+</div>
+
+
+<div id="resultHistory"></div>
+
+</section>
+
+
+<!-- =====================================================
+     ATTEMPT TEST
+===================================================== -->
+
+<section
+id="attempt"
+class="page">
+
+<div class="hero">
+
+<h1 id="attemptTitle">
+Test
+</h1>
+
+<p id="attemptInfo">
+</p>
+
+</div>
+
+
+<div class="timer">
+
+⏱️ Time Left:
+
+<span id="timer">
+00:00
+</span>
+
+</div>
+
+
+<div id="attemptQuestions">
+</div>
+
+
+<button
+class="primary"
+onclick="submitTest()">
+
+Submit Test
+
+</button>
+
+</section>
+
+
+<!-- =====================================================
+     RESULT
+===================================================== -->
+
+<section
+id="result"
+class="page">
+
+<div class="hero">
+
+<h1>
+🎉 Test Completed
+</h1>
+
+<p>
+Your result has been calculated automatically.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h2 id="resultScore">
+0 / 0
+</h2>
+
+<br>
+
+<h2 id="resultPercentage">
+0%
+</h2>
+
+<br>
+
+<p id="resultMessage">
+</p>
+
+<br>
+
+<button
+class="primary"
+onclick="showPage('tests')">
+
+Back to Tests
+
+</button>
+
+</div>
+
+</section>
+
+
+</main>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   DATABASE
+===================================================== */
+
+let defaultUsers=[
+
+{
+id:1,
+name:"Principal",
+username:"principal01",
+password:"principal123",
+role:"principal"
+},
+
+{
+id:2,
+name:"Teacher",
+username:"teacher01",
+password:"teacher123",
+role:"teacher"
+},
+
+{
+id:3,
+name:"Student One",
+username:"student01",
+password:"12345",
+role:"student"
+},
+
+{
+id:4,
+name:"Student Two",
+username:"student02",
+password:"12345",
+role:"student"
+}
+
+];
+
+
+let database=
+JSON.parse(
+localStorage.getItem("testMasterDatabase")
+);
+
+
+/*
+IMPORTANT:
+
+If an older database already exists,
+we add missing principal/teacher accounts
+without deleting existing tests/questions/results.
+*/
+
+if(!database){
+
+database={
+users:defaultUsers,
+tests:[],
+questions:[],
+results:[]
+};
+
+saveDatabase();
+
+}
+else{
+
+/* Add principal if missing */
+
+let principalExists=
+database.users.some(
+u=>u.username==="principal01"
+);
+
+if(!principalExists){
+
+database.users.push({
+id:1,
+name:"Principal",
+username:"principal01",
+password:"principal123",
+role:"principal"
+});
+
+}
+
+
+/* Add teacher if missing */
+
+let teacherExists=
+database.users.some(
+u=>u.username==="teacher01"
+);
+
+if(!teacherExists){
+
+database.users.push({
+id:2,
+name:"Teacher",
+username:"teacher01",
+password:"teacher123",
+role:"teacher"
+});
+
+}
+
+saveDatabase();
+
+}
+
+
+/* =====================================================
+   SAVE DATABASE
+===================================================== */
+
+function saveDatabase(){
+
+localStorage.setItem(
+"testMasterDatabase",
+JSON.stringify(database)
+);
+
+}
+
+
+/* =====================================================
+   CURRENT USER
+===================================================== */
+
+let currentUser=
+JSON.parse(
+sessionStorage.getItem(
+"testMasterCurrentUser"
+)
+);
+
+
+let currentTest=null;
+
+let currentAnswers=[];
+
+let timerInterval=null;
+
+let timeLeft=0;
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+function login(){
+
+let username=
+document
+.getElementById("loginUsername")
+.value
+.trim();
+
+let password=
+document
+.getElementById("loginPassword")
+.value;
+
+
+let user=
+database.users.find(
+u=>
+u.username===username &&
+u.password===password
+);
+
+
+if(!user){
+
+document
+.getElementById("loginError")
+.style.display="block";
+
+return;
+
+}
+
+
+currentUser=user;
+
+
+sessionStorage.setItem(
+"testMasterCurrentUser",
+JSON.stringify(user)
+);
+
+
+document
+.getElementById("loginError")
+.style.display="none";
+
+
+openApplication();
+
+}
+
+
+/* =====================================================
+   OPEN APPLICATION
+===================================================== */
+
+function openApplication(){
+
+document
+.getElementById("loginPage")
+.style.display="none";
+
+
+document
+.getElementById("app")
+.style.display="block";
+
+
+let roleName=
+currentUser.role.charAt(0).toUpperCase()+
+currentUser.role.slice(1);
+
+
+document
+.getElementById("userInfo")
+.textContent=
+`${currentUser.name} • ${roleName}`;
+
+
+if(currentUser.role==="principal"){
+
+document
+.getElementById("welcome")
+.textContent=
+"Welcome Principal 👑";
+
+}
+
+else if(currentUser.role==="teacher"){
+
+document
+.getElementById("welcome")
+.textContent=
+"Welcome Teacher 👨‍🏫";
+
+}
+
+else{
+
+document
+.getElementById("welcome")
+.textContent=
+`Welcome ${currentUser.name} 👨‍🎓`;
+
+}
+
+
+/* Teacher-only menus */
+
+document
+.getElementById("createMenu")
+.style.display=
+currentUser.role==="teacher"
+?
+"block"
+:
+"none";
+
+
+/*
+Student account creation:
+
+Principal and Teacher can create students.
+*/
+
+document
+.getElementById("studentsMenu")
+.style.display=
+currentUser.role==="student"
+?
+"none"
+:
+"block";
+
+
+document
+.getElementById("questionMenu")
+.style.display=
+currentUser.role==="teacher"
+?
+"block"
+:
+"none";
+
+
+document
+.getElementById("studentCountCard")
+.style.display=
+currentUser.role==="student"
+?
+"none"
+:
+"block";
+
+
+updateDashboard();
+
+updateTestSelector();
+
+renderTests();
+
+}
+
+
+/* =====================================================
+   AUTO LOGIN
+===================================================== */
+
+if(currentUser){
+
+/*
+Check that the account still exists.
+*/
+
+let validUser=
+database.users.find(
+u=>u.id===currentUser.id
+);
+
+if(validUser){
+
+currentUser=validUser;
+
+openApplication();
+
+}
+else{
+
+sessionStorage.removeItem(
+"testMasterCurrentUser"
+);
+
+}
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout(){
+
+sessionStorage.removeItem(
+"testMasterCurrentUser"
+);
+
+location.reload();
+
+}
+
+
+/* =====================================================
+   PAGE NAVIGATION
+===================================================== */
+
+function showPage(id,button){
+
+document
+.querySelectorAll(".page")
+.forEach(
+p=>p.classList.remove("active")
+);
+
+
+document
+.getElementById(id)
+.classList.add("active");
+
+
+document
+.querySelectorAll(".sidebar button")
+.forEach(
+b=>b.classList.remove("active")
+);
+
+
+if(button){
+
+button.classList.add("active");
+
+}
+
+
+if(id==="dashboard"){
+
+updateDashboard();
+
+}
+
+
+if(id==="tests"){
+
+renderTests();
+
+}
+
+
+if(id==="students"){
+
+renderStudents();
+
+}
+
+
+if(id==="questionBank"){
+
+renderQuestionBank();
+
+}
+
+
+if(id==="leaderboard"){
+
+renderLeaderboard();
+
+}
+
+
+if(id==="performance"){
+
+renderPerformance();
+
+}
+
+}
+
+
+/* =====================================================
+   CREATE STUDENT
+===================================================== */
+
+function createStudent(){
+
+if(
+currentUser.role!=="teacher" &&
+currentUser.role!=="principal"
+){
+
+alert(
+"Only Principal or Teacher can create student accounts."
+);
+
+return;
+
+}
+
+
+let name=
+document
+.getElementById("newStudentName")
+.value
+.trim();
+
+
+let username=
+document
+.getElementById("newStudentUsername")
+.value
+.trim();
+
+
+let password=
+document
+.getElementById("newStudentPassword")
+.value;
+
+
+if(!name || !username || !password){
+
+alert(
+"Please fill every field."
+);
+
+return;
+
+}
+
+
+let exists=
+database.users.some(
+u=>u.username===username
+);
+
+
+if(exists){
+
+alert(
+"Username already exists."
+);
+
+return;
+
+}
+
+
+database.users.push({
+
+id:Date.now(),
+
+name:name,
+
+username:username,
+
+password:password,
+
+role:"student"
+
+});
+
+
+saveDatabase();
+
+
+document
+.getElementById("newStudentName")
+.value="";
+
+
+document
+.getElementById("newStudentUsername")
+.value="";
+
+
+document
+.getElementById("newStudentPassword")
+.value="";
+
+
+renderStudents();
+
+updateDashboard();
+
+
+alert(
+"Student account created successfully!"
+);
+
+}
+
+
+/* =====================================================
+   GET STUDENT RESULTS
+===================================================== */
+
+function getStudentResults(studentId){
+
+return database.results.filter(
+r=>r.studentId===studentId
+);
+
+}
+
+
+/* =====================================================
+   STUDENT STATISTICS
+===================================================== */
+
+function getStudentStats(studentId){
+
+let results=
+getStudentResults(studentId);
+
+
+let attempts=
+results.length;
+
+
+let average=0;
+
+let best=0;
+
+let correct=0;
+
+let total=0;
+
+
+if(results.length){
+
+average=
+Math.round(
+results.reduce(
+(sum,r)=>
+sum+r.percentage,
+0
+)/results.length
+);
+
+
+best=
+Math.max(
+...results.map(
+r=>r.percentage
+)
+);
+
+
+correct=
+results.reduce(
+(sum,r)=>
+sum+r.score,
+0
+);
+
+
+total=
+results.reduce(
+(sum,r)=>
+sum+r.total,
+0
+);
+
+}
+
+
+return{
+
+attempts:attempts,
+
+average:average,
+
+best:best,
+
+correct:correct,
+
+total:total
+
+};
+
+}
+
+
+/* =====================================================
+   STUDENT LIST
+===================================================== */
+
+function renderStudents(){
+
+let body=
+document
+.getElementById("studentTableBody");
+
+
+let students=
+database.users.filter(
+u=>u.role==="student"
+);
+
+
+body.innerHTML="";
+
+
+if(!students.length){
+
+body.innerHTML=`
+
+<tr>
+
+<td colspan="6">
+
+<div class="empty">
+No student accounts yet.
+</div>
+
+</td>
+
+</tr>
+
+`;
+
+return;
+
+}
+
+
+students.forEach(
+student=>{
+
+let stats=
+getStudentStats(student.id);
+
+
+body.innerHTML+=`
+
+<tr>
+
+<td>
+
+<span
+class="clickable-name"
+onclick="openStudentProfile(${student.id})">
+
+👨‍🎓
+${escapeHTML(student.name)}
+
+</span>
+
+</td>
+
+
+<td>
+
+${escapeHTML(student.username)}
+
+</td>
+
+
+<td>
+
+${stats.attempts}
+
+</td>
+
+
+<td>
+
+<strong>
+${stats.average}%
+</strong>
+
+</td>
+
+
+<td>
+
+<strong>
+${stats.best}%
+</strong>
+
+</td>
+
+
+<td>
+
+<button
+class="primary"
+onclick="openStudentProfile(${student.id})">
+
+View Profile
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+}
+
+
+/* =====================================================
+   OPEN STUDENT PROFILE
+===================================================== */
+
+function openStudentProfile(studentId){
+
+if(currentUser.role==="student"){
+
+/*
+Students cannot inspect other student profiles.
+*/
+
+if(studentId!==currentUser.id){
+
+alert(
+"You can only view your own profile."
+);
+
+return;
+
+}
+
+}
+
+
+let student=
+database.users.find(
+u=>u.id===studentId &&
+u.role==="student"
+);
+
+
+if(!student){
+
+alert(
+"Student not found."
+);
+
+return;
+
+}
+
+
+let results=
+getStudentResults(studentId);
+
+
+let stats=
+getStudentStats(studentId);
+
+
+let initial=
+student.name
+.charAt(0)
+.toUpperCase();
+
+
+let html=`
+
+<div class="profile-header">
+
+<div class="profile-avatar">
+
+${escapeHTML(initial)}
+
+</div>
+
+<h1>
+${escapeHTML(student.name)}
+</h1>
+
+<p>
+Student Profile
+</p>
+
+<br>
+
+<span class="badge badge-student">
+STUDENT
+</span>
+
+</div>
+
+
+<div class="profile-grid">
+
+
+<div class="stat-card">
+
+<h3>
+📝 Tests Attempted
+</h3>
+
+<strong>
+${stats.attempts}
+</strong>
+
+</div>
+
+
+<div class="stat-card">
+
+<h3>
+⭐ Average Score
+</h3>
+
+<strong>
+${stats.average}%
+</strong>
+
+</div>
+
+
+<div class="stat-card">
+
+<h3>
+🏆 Best Score
+</h3>
+
+<strong>
+${stats.best}%
+</strong>
+
+</div>
+
+
+<div class="stat-card">
+
+<h3>
+✅ Correct Answers
+</h3>
+
+<strong>
+${stats.correct}
+</strong>
+
+</div>
+
+
+<div class="stat-card">
+
+<h3>
+❓ Questions Answered
+</h3>
+
+<strong>
+${stats.total}
+</strong>
+
+</div>
+
+
+</div>
+
+
+<div class="card">
+
+<h2>
+👤 Student Information
+</h2>
+
+<br>
+
+<p>
+<b>Name:</b>
+${escapeHTML(student.name)}
+</p>
+
+<br>
+
+<p>
+<b>Username:</b>
+${escapeHTML(student.username)}
+</p>
+
+<br>
+
+<p>
+<b>Role:</b>
+Student
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>
+📊 Complete Test History
+</h2>
+
+<br>
+
+`;
+
+
+if(!results.length){
+
+html+=`
+
+<div class="empty">
+
+This student has not attempted any tests yet.
+
+</div>
+
+`;
+
+}
+else{
+
+html+=`
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>
+Test
+</th>
+
+<th>
+Score
+</th>
+
+<th>
+Percentage
+</th>
+
+<th>
+Questions
+</th>
+
+<th>
+Date
+</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+`;
+
+
+results
+.slice()
+.reverse()
+.forEach(
+result=>{
+
+let resultClass=
+result.percentage>=75
+?
+"result-good"
+:
+result.percentage>=50
+?
+"result-average"
+:
+"result-low";
+
+
+html+=`
+
+<tr>
+
+<td>
+${escapeHTML(result.testName)}
+</td>
+
+<td>
+
+${result.score}/${result.total}
+
+</td>
+
+<td>
+
+<span class="${resultClass}">
+
+${result.percentage}%
+
+</span>
+
+</td>
+
+<td>
+
+${result.total}
+
+</td>
+
+<td>
+
+${escapeHTML(result.date)}
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+
+html+=`
+
+</tbody>
+
+</table>
+
+</div>
+
+`;
+
+}
+
+
+html+=`
+
+</div>
+
+
+<div class="card">
+
+<h2>
+📈 Performance Summary
+</h2>
+
+<br>
+
+<p>
+Average Score:
+<b>
+${stats.average}%
+</b>
+</p>
+
+<br>
+
+<div class="progress-bg">
+
+<div
+class="progress-bar"
+style="width:${stats.average}%">
+
+</div>
+
+</div>
+
+<br>
+
+<p>
+
+${
+stats.average>=90
+?
+"🏆 Outstanding performance"
+:
+stats.average>=75
+?
+"🌟 Very good performance"
+:
+stats.average>=50
+?
+"👍 Good effort"
+:
+"📚 Needs more practice"
+}
+
+</p>
+
+</div>
+
+
+<button
+class="secondary"
+onclick="showPage('students')">
+
+← Back to Students
+
+</button>
+
+`;
+
+
+document
+.getElementById("profileContent")
+.innerHTML=html;
+
+
+showPage("studentProfile");
+
+}
+
+
+/* =====================================================
+   CREATE TEST
+===================================================== */
+
+function createTest(){
+
+if(currentUser.role!=="teacher"){
+
+alert(
+"Only the teacher can create tests."
+);
+
+return;
+
+}
+
+
+let name=
+document
+.getElementById("testName")
+.value
+.trim();
+
+
+let subject=
+document
+.getElementById("testSubject")
+.value;
+
+
+let time=
+Number(
+document
+.getElementById("testTime")
+.value
+);
+
+
+if(!name || !time){
+
+alert(
+"Enter test name and time."
+);
+
+return;
+
+}
+
+
+database.tests.push({
+
+id:Date.now(),
+
+name:name,
+
+subject:subject,
+
+time:time,
+
+createdBy:currentUser.username
+
+});
+
+
+saveDatabase();
+
+
+updateTestSelector();
+
+
+document
+.getElementById("testName")
+.value="";
+
+
+alert(
+"Test created successfully!"
+);
+
+
+renderTests();
+
+}
+
+
+/* =====================================================
+   TEST SELECTOR
+===================================================== */
+
+function updateTestSelector(){
+
+let select=
+document
+.getElementById("questionTest");
+
+
+if(!select){
+
+return;
+
+}
+
+
+select.innerHTML="";
+
+
+if(database.tests.length===0){
+
+select.innerHTML=`
+
+<option value="">
+Create a test first
+</option>
+
+`;
+
+return;
+
+}
+
+
+database.tests.forEach(
+test=>{
+
+select.innerHTML+=`
+
+<option value="${test.id}">
+
+${escapeHTML(test.name)}
+
+</option>
+
+`;
+
+});
+
+}
+
+
+/* =====================================================
+   ADD QUESTION
+===================================================== */
+
+function addQuestion(){
+
+if(currentUser.role!=="teacher"){
+
+alert(
+"Only the teacher can add questions."
+);
+
+return;
+
+}
+
+
+if(database.tests.length===0){
+
+alert(
+"Create a test first."
+);
+
+return;
+
+}
+
+
+let testId=
+Number(
+document
+.getElementById("questionTest")
+.value
+);
+
+
+let question=
+document
+.getElementById("questionText")
+.value
+.trim();
+
+
+let options=[
+
+document
+.getElementById("optionA")
+.value
+.trim(),
+
+document
+.getElementById("optionB")
+.value
+.trim(),
+
+document
+.getElementById("optionC")
+.value
+.trim(),
+
+document
+.getElementById("optionD")
+.value
+.trim()
+
+];
+
+
+let correct=
+Number(
+document
+.getElementById("correctAnswer")
+.value
+);
+
+
+if(
+!question ||
+options.some(
+option=>!option
+)
+){
+
+alert(
+"Fill every field."
+);
+
+return;
+
+}
+
+
+database.questions.push({
+
+id:Date.now(),
+
+testId:testId,
+
+question:question,
+
+options:options,
+
+correct:correct
+
+});
+
+
+saveDatabase();
+
+
+document
+.getElementById("questionText")
+.value="";
+
+document
+.getElementById("optionA")
+.value="";
+
+document
+.getElementById("optionB")
+.value="";
+
+document
+.getElementById("optionC")
+.value="";
+
+document
+.getElementById("optionD")
+.value="";
+
+
+updateDashboard();
+
+
+alert(
+"Question added successfully!"
+);
+
+}
+
+
+/* =====================================================
+   RENDER TESTS
+===================================================== */
+
+function renderTests(){
+
+let container=
+document
+.getElementById("testList");
+
+
+container.innerHTML="";
+
+
+if(database.tests.length===0){
+
+container.innerHTML=`
+
+<div class="card">
+
+<h2>
+No tests available
+</h2>
+
+<p>
+Teacher needs to create a test first.
+</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+database.tests.forEach(
+test=>{
+
+let count=
+database.questions.filter(
+q=>q.testId===test.id
+).length;
+
+
+container.innerHTML+=`
+
+<div class="card">
+
+<h2>
+${escapeHTML(test.name)}
+</h2>
+
+<br>
+
+<span class="badge">
+${escapeHTML(test.subject)}
+</span>
+
+<br><br>
+
+<p>
+❓ ${count} Questions
+</p>
+
+<br>
+
+<p>
+⏱️ ${test.time} Minutes
+</p>
+
+<br>
+
+<button
+class="primary"
+onclick="startTest(${test.id})">
+
+Start Test
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+/* =====================================================
+   START TEST
+===================================================== */
+
+function startTest(testId){
+
+currentTest=
+database.tests.find(
+t=>t.id===testId
+);
+
+
+let questions=
+database.questions.filter(
+q=>q.testId===testId
+);
+
+
+if(!questions.length){
+
+alert(
+"This test does not contain questions yet."
+);
+
+return;
+
+}
+
+
+currentAnswers=
+new Array(
+questions.length
+)
+.fill(null);
+
+
+document
+.getElementById("attemptTitle")
+.textContent=
+currentTest.name;
+
+
+document
+.getElementById("attemptInfo")
+.textContent=
+`${currentTest.subject} • ${questions.length} Questions`;
+
+
+renderAttemptQuestions(
+questions
+);
+
+
+showPage("attempt");
+
+
+startTimer(
+currentTest.time*60
+);
+
+}
+
+
+/* =====================================================
+   RENDER QUESTIONS
+===================================================== */
+
+function renderAttemptQuestions(
+questions
+){
+
+let container=
+document
+.getElementById("attemptQuestions");
+
+
+container.innerHTML="";
+
+
+questions.forEach(
+(q,index)=>{
+
+let html=`
+
+<div class="question-card">
+
+<h3>
+
+${index+1}.
+${escapeHTML(q.question)}
+
+</h3>
+
+<br>
+
+`;
+
+
+q.options.forEach(
+(option,i)=>{
+
+html+=`
+
+<div
+class="option"
+onclick="selectAnswer(
+${index},
+${i},
+this
+)">
+
+${String.fromCharCode(65+i)}.
+${escapeHTML(option)}
+
+</div>
+
+`;
+
+});
+
+
+html+=`
+
+</div>
+
+`;
+
+
+container.innerHTML+=html;
+
+});
+
+}
+
+
+/* =====================================================
+   SELECT ANSWER
+===================================================== */
+
+function selectAnswer(
+questionIndex,
+optionIndex,
+element
+){
+
+currentAnswers[
+questionIndex
+]=optionIndex;
+
+
+element
+.parentElement
+.querySelectorAll(".option")
+.forEach(
+o=>
+o.classList.remove("selected")
+);
+
+
+element.classList.add("selected");
+
+}
+
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+function startTimer(seconds){
+
+clearInterval(
+timerInterval
+);
+
+
+timeLeft=seconds;
+
+
+updateTimer();
+
+
+timerInterval=
+setInterval(
+()=>{
+
+timeLeft--;
+
+
+updateTimer();
+
+
+if(timeLeft<=0){
+
+clearInterval(
+timerInterval
+);
+
+
+alert(
+"Time is over. Your test will be submitted."
+);
+
+
+submitTest();
+
+}
+
+},
+1000
+);
+
+}
+
+
+function updateTimer(){
+
+let minutes=
+Math.floor(
+timeLeft/60
+);
+
+
+let seconds=
+timeLeft%60;
+
+
+document
+.getElementById("timer")
+.textContent=
+
+String(minutes)
+.padStart(2,"0")
+
++
+
+":"
+
++
+
+String(seconds)
+.padStart(2,"0");
+
+}
+
+
+/* =====================================================
+   SUBMIT TEST
+===================================================== */
+
+function submitTest(){
+
+if(!currentTest){
+
+return;
+
+}
+
+
+clearInterval(
+timerInterval
+);
+
+
+let questions=
+database.questions.filter(
+q=>q.testId===currentTest.id
+);
+
+
+let score=0;
+
+
+questions.forEach(
+(q,index)=>{
+
+if(
+currentAnswers[index]===q.correct
+){
+
+score++;
+
+}
+
+});
+
+
+let percentage=
+Math.round(
+(score/questions.length)*100
+);
+
+
+let result={
+
+id:Date.now(),
+
+studentId:currentUser.id,
+
+studentName:currentUser.name,
+
+username:currentUser.username,
+
+testId:currentTest.id,
+
+testName:currentTest.name,
+
+score:score,
+
+total:questions.length,
+
+percentage:percentage,
+
+date:new Date().toLocaleString()
+
+};
+
+
+database.results.push(
+result
+);
+
+
+saveDatabase();
+
+
+document
+.getElementById("resultScore")
+.textContent=
+`${score} / ${questions.length}`;
+
+
+document
+.getElementById("resultPercentage")
+.textContent=
+percentage+"%";
+
+
+let message;
+
+
+if(percentage>=90){
+
+message=
+"🏆 Excellent! Outstanding performance!";
+
+}
+else if(percentage>=75){
+
+message=
+"🌟 Great work! Keep improving!";
+
+}
+else if(percentage>=50){
+
+message=
+"👍 Good effort. More practice will help.";
+
+}
+else{
+
+message=
+"📚 Keep studying and try the test again.";
+
+}
+
+
+document
+.getElementById("resultMessage")
+.textContent=
+message;
+
+
+currentTest=null;
+
+currentAnswers=[];
+
+
+updateDashboard();
+
+
+showPage("result");
+
+}
+
+
+/* =====================================================
+   QUESTION BANK
+===================================================== */
+
+function renderQuestionBank(){
+
+let container=
+document
+.getElementById("questionBankList");
+
+
+container.innerHTML="";
+
+
+if(database.questions.length===0){
+
+container.innerHTML=`
+
+<div class="card">
+
+<h2>
+No questions yet.
+</h2>
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+database.questions.forEach(
+(q,index)=>{
+
+let test=
+database.tests.find(
+t=>t.id===q.testId
+);
+
+
+container.innerHTML+=`
+
+<div class="question-card">
+
+<h3>
+
+${index+1}.
+${escapeHTML(q.question)}
+
+</h3>
+
+<br>
+
+<p>
+A. ${escapeHTML(q.options[0])}
+</p>
+
+<br>
+
+<p>
+B. ${escapeHTML(q.options[1])}
+</p>
+
+<br>
+
+<p>
+C. ${escapeHTML(q.options[2])}
+</p>
+
+<br>
+
+<p>
+D. ${escapeHTML(q.options[3])}
+</p>
+
+<br>
+
+<p>
+
+<strong>
+Correct:
+${String.fromCharCode(65+q.correct)}
+</strong>
+
+</p>
+
+<br>
+
+<p>
+
+Test:
+${test
+?
+escapeHTML(test.name)
+:
+"Unknown"}
+
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+/* =====================================================
+   LEADERBOARD
+===================================================== */
+
+function renderLeaderboard(){
+
+let body=
+document
+.getElementById("leaderboardBody");
+
+
+body.innerHTML="";
+
+
+let results=
+[...database.results]
+.sort(
+(a,b)=>
+b.percentage-a.percentage
+);
+
+
+results.forEach(
+(result,index)=>{
+
+body.innerHTML+=`
+
+<tr>
+
+<td>
+${index+1}
+</td>
+
+<td>
+
+<span
+class="clickable-name"
+onclick="openStudentProfile(${result.studentId})">
+
+${escapeHTML(result.studentName)}
+
+</span>
+
+</td>
+
+<td>
+${escapeHTML(result.testName)}
+</td>
+
+<td>
+
+<strong>
+${result.percentage}%
+</strong>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+
+if(!results.length){
+
+body.innerHTML=`
+
+<tr>
+
+<td colspan="4">
+
+No test attempts yet.
+
+</td>
+
+</tr>
+
+`;
+
+}
+
+}
+
+
+/* =====================================================
+   PERFORMANCE
+===================================================== */
+
+function renderPerformance(){
+
+let results=
+database.results.filter(
+
+r=>
+
+currentUser.role!=="student"
+
+||
+
+r.studentId===currentUser.id
+
+);
+
+
+let average=0;
+
+
+if(results.length){
+
+average=
+Math.round(
+results.reduce(
+(sum,r)=>
+sum+r.percentage,
+0
+)/
+results.length
+);
+
+}
+
+
+document
+.getElementById("performanceBar")
+.style.width=
+average+"%";
+
+
+document
+.getElementById("performanceText")
+.textContent=
+average+"%";
+
+
+let container=
+document
+.getElementById("resultHistory");
+
+
+container.innerHTML="";
+
+
+if(!results.length){
+
+container.innerHTML=
+
+`<div class="card empty">
+No results yet.
+</div>`;
+
+return;
+
+}
+
+
+results
+.slice()
+.reverse()
+.forEach(
+result=>{
+
+container.innerHTML+=`
+
+<div class="card">
+
+<h3>
+${escapeHTML(result.testName)}
+</h3>
+
+<br>
+
+<p>
+
+Student:
+
+<span
+class="clickable-name"
+onclick="openStudentProfile(${result.studentId})">
+
+${escapeHTML(result.studentName)}
+
+</span>
+
+</p>
+
+<br>
+
+<p>
+Score:
+${result.score}/${result.total}
+</p>
+
+<br>
+
+<p>
+
+Percentage:
+
+<strong>
+${result.percentage}%
+</strong>
+
+</p>
+
+<br>
+
+<p>
+Date:
+${escapeHTML(result.date)}
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+function updateDashboard(){
+
+document
+.getElementById("testCount")
+.textContent=
+database.tests.length;
+
+
+document
+.getElementById("questionCount")
+.textContent=
+database.questions.length;
+
+
+let results;
+
+
+if(currentUser.role==="student"){
+
+results=
+database.results.filter(
+r=>r.studentId===currentUser.id
+);
+
+}
+else{
+
+results=
+database.results;
+
+}
+
+
+document
+.getElementById("attemptCount")
+.textContent=
+results.length;
+
+
+let average=0;
+
+
+if(results.length){
+
+average=
+Math.round(
+results.reduce(
+(sum,r)=>
+sum+r.percentage,
+0
+)/
+results.length
+);
+
+}
+
+
+document
+.getElementById("averageScore")
+.textContent=
+average+"%";
+
+
+let students=
+database.users.filter(
+u=>u.role==="student"
+);
+
+
+document
+.getElementById("studentCount")
+.textContent=
+students.length;
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHTML(value){
+
+return String(value)
+
+.replace(/&/g,"&amp;")
+
+.replace(/</g,"&lt;")
+
+.replace(/>/g,"&gt;")
+
+.replace(/"/g,"&quot;")
+
+.replace(/'/g,"&#039;");
+
+}
+
+</script>
+
+</body>
+
+</html>
